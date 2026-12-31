@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Task Manager</h1>
+    <input type="text" id="taskInput" placeholder="Enter a task title" aria-label="Task title">
+    <button id="addButton">Add Task</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        const taskInput = document.getElementById('taskInput');
+        const addButton = document.getElementById('addButton');
+        const taskList = document.getElementById('taskList');
+
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+        function displayTasks() {
+            taskList.innerHTML = '';
+            for (let task of tasks) {
+                const li = document.createElement('li');
+                li.textContent = task;
+                taskList.appendChild(li);
+            }
+        }
+
+        function addTask() {
+            const title = taskInput.value.trim();
+            if (title === '') {
+                return;
+            }
+            tasks.push(title);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            taskInput.value = '';
+            displayTasks();
+        }
+
+        addButton.addEventListener('click', addTask);
+        displayTasks();
+    </script>
+</body>
+</html>
